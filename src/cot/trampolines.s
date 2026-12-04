@@ -25,6 +25,8 @@ cotInternalTrampolineApplyItemEffect:
 
 .align 4
 cotInternalTrampolineApplyMoveEffect:
+  mov   r10,#1                          // r10? more like free real estate!
+  strb  r10, [r5,#0x162]                // This normally runs before the execution of vanilla moves, and if it doesn't, chance based move effects will fail the first time they're used on an entity.
   mov   r10,#0                          // Redundancy; only really matters if the user forgets to assign out_dealt_damage in CustomApplyMoveEffect.
   push  {r6,r7,r10,lr}                  // Create move_effect_input struct from move_id, item_id, and out_dealt_damage. Save lr for later so we can return from where we hooked.
   bleq  UpdateShopkeeperModeAfterAttack // Original instruction from vanilla code; condition flags were set before our hook
